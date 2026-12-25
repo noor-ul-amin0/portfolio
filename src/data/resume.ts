@@ -106,13 +106,14 @@ export const resumeData: ResumeData = {
 
   experience: [
     {
-      id: "vresolv",
-      company: "vResolv LLC",
+      id: "vresolve",
+      company: "vResolve",
       role: "Software Developer",
       location: "Islamabad, Pakistan",
       startDate: "Aug 2026",
       endDate: "Present",
       current: true,
+      companyWebsite: "https://vresolve.io/",
       products: [
         {
           name: "Abareez RMS",
