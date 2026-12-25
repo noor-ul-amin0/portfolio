@@ -2,109 +2,71 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiExternalLink, FiGithub, FiFolder } from "react-icons/fi";
+import { FiExternalLink, FiGithub } from "react-icons/fi";
+import ProjectVisual from "@/components/sections/ProjectVisual";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { resumeData, Project } from "@/data/resume";
 import { fadeInUp, staggerContainer, scaleIn } from "@/lib/animations";
 
-// Get all unique technologies
-const allTechnologies = Array.from(
-  new Set(resumeData.projects.flatMap((project) => project.technologies)),
-).sort();
+// Unique technologies, most used across projects first
+const technologyCounts = new Map<string, number>();
+for (const tech of resumeData.projects.flatMap((p) => p.technologies)) {
+  technologyCounts.set(tech, (technologyCounts.get(tech) ?? 0) + 1);
+}
+const allTechnologies = Array.from(technologyCounts.keys()).sort(
+  (a, b) =>
+    technologyCounts.get(b)! - technologyCounts.get(a)! || a.localeCompare(b),
+);
 
 interface ProjectCardProps {
   project: Project;
   index: number;
+  className: string;
+  wide: boolean;
 }
 
-function ProjectCard({ project, index }: ProjectCardProps) {
+function ProjectCard({ project, index, className, wide }: ProjectCardProps) {
   return (
-    <motion.div
+    <motion.article
       layout
       variants={fadeInUp}
       initial="hidden"
-      animate="visible"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-50px" }}
       exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.3, delay: index * 0.1 }}
-      className="group h-full"
+      transition={{ duration: 0.3, delay: (index % 3) * 0.1 }}
+      className={`group ${className}`}
     >
-      <div className="relative h-full bg-white dark:bg-dark-800 rounded-2xl border border-dark-200 dark:border-dark-700 overflow-hidden hover:border-primary-500/50 dark:hover:border-primary-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary-500/10">
-        {/* Project image/gradient header */}
-        <div className="relative h-48 overflow-hidden">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-            />
-          ) : (
-            <div className="w-full h-full bg-gradient-to-br from-primary-500/20 via-secondary-500/20 to-primary-500/20 dark:from-primary-600/30 dark:via-secondary-600/30 dark:to-primary-600/30">
-              {/* Pattern overlay */}
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#8882_1px,transparent_1px),linear-gradient(to_bottom,#8882_1px,transparent_1px)] bg-[size:20px_20px] opacity-30" />
-
-              {/* Project icon */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-20 h-20 bg-white/10 dark:bg-dark-800/50 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <FiFolder className="w-10 h-10 text-primary-500" />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Overlay on hover */}
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-dark-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
-            <div className="flex gap-3">
-              {project.liveUrl && (
-                <motion.a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-dark-900 hover:bg-primary-500 hover:text-white transition-colors"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  aria-label="View live project"
-                >
-                  <FiExternalLink className="w-5 h-5" />
-                </motion.a>
-              )}
-              {project.githubUrl && (
-                <motion.a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-dark-900 hover:bg-primary-500 hover:text-white transition-colors"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  aria-label="View source code"
-                >
-                  <FiGithub className="w-5 h-5" />
-                </motion.a>
-              )}
-            </div>
-          </div>
-
-          {/* Featured badge */}
-          {project.featured && (
-            <div className="absolute top-4 right-4">
-              <span className="px-3 py-1 bg-gradient-to-r from-primary-500 to-secondary-500 text-white text-xs font-medium rounded-full shadow-lg">
-                Featured
-              </span>
-            </div>
-          )}
+      <div
+        className={`h-full flex flex-col bg-white dark:bg-dark-800 rounded-2xl border border-dark-200 dark:border-dark-700 overflow-hidden hover:border-primary-500/50 dark:hover:border-primary-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary-500/10 ${
+          wide ? "lg:flex-row" : ""
+        }`}
+      >
+        <div
+          className={`shrink-0 ${wide ? "h-52 lg:h-auto lg:w-1/2 lg:min-h-80" : "h-52"}`}
+        >
+          <ProjectVisual projectId={project.id} />
         </div>
 
-        {/* Content */}
-        <div className="p-6">
-          <h3 className="text-xl font-bold text-dark-900 dark:text-white mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+        <div
+          className={`flex flex-col flex-1 p-6 ${wide ? "lg:p-10 lg:justify-center" : ""}`}
+        >
+          <h3
+            className={`font-bold text-dark-900 dark:text-white ${wide ? "text-2xl lg:text-3xl" : "text-xl"}`}
+          >
             {project.title}
           </h3>
-          <p className="text-dark-600 dark:text-dark-300 text-sm mb-4 line-clamp-2">
-            {project.longDescription || project.description}
+          <p className="mt-1 mb-3 text-sm font-medium text-primary-600 dark:text-primary-400">
+            {project.description}
+          </p>
+          <p
+            className={`text-dark-600 dark:text-dark-300 mb-5 leading-relaxed ${wide ? "" : "text-sm"}`}
+          >
+            {project.longDescription}
           </p>
 
-          {/* Technologies */}
           <div className="flex flex-wrap gap-2">
-            {project.technologies.slice(0, 5).map((tech) => (
+            {project.technologies.map((tech) => (
               <span
                 key={tech}
                 className="px-2 py-1 bg-dark-100 dark:bg-dark-700 text-dark-600 dark:text-dark-300 text-xs font-medium rounded-lg"
@@ -112,36 +74,48 @@ function ProjectCard({ project, index }: ProjectCardProps) {
                 {tech}
               </span>
             ))}
-            {project.technologies.length > 5 && (
-              <span className="px-2 py-1 text-dark-500 dark:text-dark-400 text-xs">
-                +{project.technologies.length - 5}
-              </span>
-            )}
           </div>
-        </div>
 
-        {/* Bottom action bar */}
-        <div className="px-6 py-4 border-t border-dark-200 dark:border-dark-700 flex items-center justify-between">
-          <span className="text-sm text-dark-500 dark:text-dark-400">
-            {project.technologies.length} technologies
-          </span>
-          <div className="flex items-center gap-2">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-primary-600 dark:text-primary-400 hover:underline flex items-center gap-1"
-              >
-                Live Demo
-                <FiExternalLink className="w-3 h-3" />
-              </a>
-            )}
-          </div>
+          {(project.liveUrl || project.githubUrl) && (
+            <div className={`flex gap-5 pt-5 ${wide ? "" : "mt-auto"}`}>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${project.title}`}
+                  className="text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1.5"
+                >
+                  Visit site
+                  <FiExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} source code`}
+                  className="text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-1.5"
+                >
+                  Source
+                  <FiGithub className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
+}
+
+// Lead project full width, other featured ones in halves, the rest in thirds.
+// Filtered results are all halves so they never leave odd gaps.
+function getSpan(project: Project, index: number, isFiltered: boolean) {
+  if (isFiltered) return "lg:col-span-3";
+  if (index === 0) return "md:col-span-2 lg:col-span-6";
+  return project.featured ? "lg:col-span-3" : "lg:col-span-2";
 }
 
 export default function Projects() {
@@ -210,10 +184,16 @@ export default function Projects() {
         </motion.div>
 
         {/* Projects grid */}
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-6 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                wide={!selectedTech && index === 0}
+                className={getSpan(project, index, selectedTech !== null)}
+              />
             ))}
           </AnimatePresence>
         </motion.div>

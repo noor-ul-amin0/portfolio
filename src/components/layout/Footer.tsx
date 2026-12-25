@@ -11,7 +11,7 @@ import {
   FiHeart,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { resumeData } from "@/data/resume";
+import { resumeData, yearsOfExperience } from "@/data/resume";
 import Button from "@/components/ui/Button";
 
 const socialLinks = [
@@ -90,9 +90,9 @@ export default function Footer() {
               {resumeData.personal.name}
             </motion.a>
             <p className="text-dark-400 mb-6 max-w-md">
-              {resumeData.personal.title} with {new Date().getFullYear() - 2021}
-              + years of experience building scalable web applications. Open to
-              new opportunities and collaborations.
+              {resumeData.personal.title} with {yearsOfExperience}+ years of
+              experience building scalable SaaS and AI-powered applications. Open
+              to new opportunities and collaborations.
             </p>
             <Button
               variant="outline"

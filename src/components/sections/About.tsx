@@ -11,7 +11,7 @@ import {
   FiCalendar,
 } from "react-icons/fi";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { resumeData } from "@/data/resume";
+import { resumeData, yearsOfExperience } from "@/data/resume";
 import {
   fadeInUp,
   fadeInLeft,
@@ -47,8 +47,6 @@ const highlights = [
 ];
 
 export default function About() {
-  const yearsOfExperience = new Date().getFullYear() - 2020;
-
   return (
     <section
       id="about"
@@ -90,7 +88,7 @@ export default function About() {
               <div className="relative bg-gradient-to-br from-dark-100 to-dark-200 dark:from-dark-800 dark:to-dark-700 rounded-2xl overflow-hidden aspect-[4/5]">
                 {/* Profile image */}
                 <Image
-                  src="/profile.png"
+                  src="/profile.jpg"
                   alt={resumeData.personal.name}
                   fill
                   className="object-cover"
@@ -132,9 +130,9 @@ export default function About() {
               <h3 className="text-2xl md:text-3xl font-bold text-dark-900 dark:text-white mb-6">
                 A passionate{" "}
                 <span className="bg-gradient-to-r from-primary-600 to-secondary-500 bg-clip-text text-transparent">
-                  Full Stack Developer
+                  Full Stack & GenAI Engineer
                 </span>{" "}
-                based in Pakistan
+                based in {resumeData.personal.location}
               </h3>
             </motion.div>
 
@@ -161,14 +159,14 @@ export default function About() {
               variants={staggerContainer}
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
-              {highlights.map((item, index) => (
+              {highlights.map((item) => (
                 <motion.div
                   key={item.title}
                   variants={fadeInUp}
                   className="group p-4 bg-dark-50 dark:bg-dark-800/50 rounded-xl border border-dark-200 dark:border-dark-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all duration-300"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-10 h-10 shrink-0 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform duration-300">
                       <item.icon className="w-5 h-5" />
                     </div>
                     <div>
@@ -198,7 +196,11 @@ export default function About() {
                   "FastAPI",
                   "Node.js",
                   "Express.js",
+                  "NestJS",
                   "Azure",
+                  "Google Cloud",
+                  "AWS",
+                  "Docker",
                   "MongoDB",
                   "PostgreSQL",
                 ].map((tech) => (

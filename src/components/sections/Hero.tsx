@@ -10,7 +10,7 @@ import {
   FiChevronDown,
 } from "react-icons/fi";
 import Button from "@/components/ui/Button";
-import { resumeData } from "@/data/resume";
+import { resumeData, yearsOfExperience } from "@/data/resume";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
 
 const titles = [
@@ -19,7 +19,7 @@ const titles = [
   "Node.js Developer",
   "TypeScript Developer",
   "Python Developer",
-  "AI/ML Enthusiast",
+  "GenAI & RAG Engineer",
 ];
 
 export default function Hero() {
@@ -120,7 +120,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#8882_1px,transparent_1px),linear-gradient(to_bottom,#8882_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)] dark:bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)]" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 md:pb-28">
         <motion.div
           className="text-center"
           variants={staggerContainer}
@@ -179,8 +179,8 @@ export default function Hero() {
             <span className="text-secondary-600 dark:text-secondary-400 font-medium">
               beautiful user experiences
             </span>
-            . I specialize in React, Node.js, and TypeScript with{" "}
-            {new Date().getFullYear() - 2021}+ years of professional experience.
+            . I specialize in React, Node.js, Python, and production GenAI with{" "}
+            {yearsOfExperience}+ years of professional experience.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -259,10 +259,10 @@ export default function Hero() {
             className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto"
           >
             {[
-              { value: "5+", label: "Years Experience" },
-              { value: "3+", label: "Companies Worked" },
-              { value: "5+", label: "Projects Completed" },
-              { value: "100%", label: "Client Satisfaction" },
+              { value: `${yearsOfExperience}+`, label: "Years Experience" },
+              { value: `${resumeData.experience.length}`, label: "Companies Worked" },
+              { value: `${resumeData.projects.length}+`, label: "Projects Built" },
+              { value: "3", label: "AI Products Built" },
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}
@@ -286,7 +286,7 @@ export default function Hero() {
       {/* Scroll indicator */}
       <motion.button
         onClick={scrollToAbout}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center text-dark-400 dark:text-dark-500 hover:text-primary-500 transition-colors cursor-pointer"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center text-dark-400 dark:text-dark-500 hover:text-primary-500 transition-colors cursor-pointer"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2 }}

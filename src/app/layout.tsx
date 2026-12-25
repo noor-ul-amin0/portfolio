@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { yearsOfExperience } from "@/data/resume";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,11 +17,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Noor Ul Amin | Full Stack Developer",
+  title: "Noor Ul Amin | Senior Full Stack & GenAI Engineer",
   description:
-    "Full-Stack Engineer with 5+ years of experience building scalable SaaS and AI-powered web applications using React, Next.js, Node.js, PostgreSQL, and TypeScript.",
+    `Senior Full Stack & GenAI Engineer with ${yearsOfExperience}+ years of experience building scalable SaaS and AI-powered applications using React, TypeScript, Node.js, Python, FastAPI, and RAG.`,
   keywords: [
     "Full Stack Developer",
+    "GenAI Engineer",
+    "RAG",
+    "Python Developer",
     "React Developer",
     "Node.js Developer",
     "TypeScript",
@@ -34,16 +38,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Noor Ul Amin | Full Stack Developer",
+    title: "Noor Ul Amin | Senior Full Stack & GenAI Engineer",
     description:
-      "Full-Stack Engineer with 5+ years of experience building scalable SaaS and AI-powered web applications.",
+      `Senior Full Stack & GenAI Engineer with ${yearsOfExperience}+ years of experience building scalable SaaS and AI-powered applications.`,
     siteName: "Noor Ul Amin Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Noor Ul Amin | Full Stack Developer",
+    title: "Noor Ul Amin | Senior Full Stack & GenAI Engineer",
     description:
-      "Full-Stack Engineer with 5+ years of experience building scalable SaaS and AI-powered web applications.",
+      `Senior Full Stack & GenAI Engineer with ${yearsOfExperience}+ years of experience building scalable SaaS and AI-powered applications.`,
   },
   robots: {
     index: true,

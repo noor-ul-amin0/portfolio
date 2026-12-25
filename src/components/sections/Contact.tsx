@@ -161,7 +161,6 @@ export default function Contact() {
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
@@ -183,11 +182,7 @@ export default function Contact() {
       window.location.href = mailtoLink;
 
       setSubmitStatus("success");
-      reset();
-
-      // Reset success status after 5 seconds
-      setTimeout(() => setSubmitStatus("idle"), 5000);
-    } catch (error) {
+    } catch {
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
@@ -359,9 +354,17 @@ export default function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-2 p-4 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-xl"
                 >
-                  <FiCheck className="w-5 h-5" />
+                  <FiCheck className="w-5 h-5 shrink-0" />
                   <span>
-                    Message sent successfully! I&apos;ll get back to you soon.
+                    Your email app should open with this message ready to send.
+                    If it doesn&apos;t, write to me at{" "}
+                    <a
+                      href={`mailto:${resumeData.personal.email}`}
+                      className="font-medium underline break-all"
+                    >
+                      {resumeData.personal.email}
+                    </a>
+                    .
                   </span>
                 </motion.div>
               )}

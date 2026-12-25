@@ -14,8 +14,8 @@ A modern, interactive personal portfolio website built with Next.js 16, TypeScri
 - **Sections**:
   - Hero with typewriter effect
   - About with profile image
-  - Skills with animated progress bars
-  - Experience timeline
+  - Skills grouped by category
+  - Experience timeline grouped by company
   - Projects gallery with filters
   - Contact form with mailto integration
 - **SEO Optimized** - Meta tags and structured data
@@ -107,7 +107,7 @@ Edit `src/data/resume.ts` to update:
 
 ### Add Profile Image
 
-Place your profile image at `public/profile.png` (recommended size: 800x1000px).
+Place your profile image at `public/profile.jpg` (recommended size: 800x1000px).
 
 ### Add Resume PDF
 
